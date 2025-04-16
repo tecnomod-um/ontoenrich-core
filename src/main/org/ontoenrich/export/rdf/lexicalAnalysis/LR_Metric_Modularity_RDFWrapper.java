@@ -32,11 +32,11 @@ public class LR_Metric_Modularity_RDFWrapper {
 		// Complete other fields of the observation
 		observation.setSourceDocumentIRI(metric.getLr().getSourceOntologyURI().toString());
 		observation.setFeatureOfInterestIRI(laRDF.getMapLRsToRdfURis().get(metric.getLr()));
-		observation.setFeatureOfInterestTypeIRI("https://purl.archive.org/oquo#LexicalRegularity");
+		observation.setFeatureOfInterestTypeIRI("https://purl.org/oquo#LexicalRegularity");
 		observation.setObservablePropertyIRI(null);
-		observation.setMetricUsedIRI("https://purl.archive.org/oquo-ontoenrich#ModularityMetric");
-		observation.setScaleIRI("https://purl.archive.org/oquo-ontoenrich#ModularityMetricRawScale");
-		observation.setScaleTypeIRI("https://purl.archive.org/oquo#RawScale");
+		observation.setMetricUsedIRI("https://purl.org/oquo-ontoenrich#ModularityMetric");
+		observation.setScaleIRI("https://purl.org/oquo-ontoenrich#ModularityMetricRawScale");
+		observation.setScaleTypeIRI("https://purl.org/oquo#RawScale");
 		observation.setRankingFunctionIRI("http://purl.org/net/QualityModel#HigherBest");
 		observation.setInstrumentIRI(null);
 		observation.setUnitOfMeasureIRI(null);
