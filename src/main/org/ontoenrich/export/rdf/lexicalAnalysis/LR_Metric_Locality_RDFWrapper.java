@@ -33,13 +33,10 @@ public class LR_Metric_Locality_RDFWrapper {
 		observation.setSourceDocumentIRI(metric.getLr().getSourceOntologyURI().toString());
 		observation.setFeatureOfInterestIRI(laRDF.getMapLRsToRdfURis().get(metric.getLr()));
 		observation.setFeatureOfInterestTypeIRI("https://purl.org/oquo#LexicalRegularity");
-		observation.setObservablePropertyIRI(null);
 		observation.setMetricUsedIRI("https://purl.org/oquo-ontoenrich#LocalityMetric");
 		observation.setScaleIRI("https://purl.org/oquo-ontoenrich#LocalityMetricRawScale");
 		observation.setScaleTypeIRI("https://purl.org/oquo#RawScale");
 		observation.setRankingFunctionIRI("http://purl.org/net/QualityModel#HigherBest");
-		observation.setInstrumentIRI(null);
-		observation.setUnitOfMeasureIRI(null);
 		observation.setValue(metric.getValue());
 		observation.setTimestamp(Calendar.getInstance());
 

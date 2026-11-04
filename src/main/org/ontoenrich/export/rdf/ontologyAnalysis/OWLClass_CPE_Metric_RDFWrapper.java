@@ -27,13 +27,10 @@ public class OWLClass_CPE_Metric_RDFWrapper {
 		observation.setSourceDocumentIRI(owlOntologyCpeMetricWrapper.getSourceOntology().getOntologyID().getOntologyIRI().get().toURI().toString());
 		observation.setFeatureOfInterestIRI(owlClassCpeMetricResult.getSourceClass().getIRI().toURI().toString());
 		observation.setFeatureOfInterestTypeIRI("owlclass");
-		observation.setObservablePropertyIRI(null);
 		observation.setMetricUsedIRI("https://purl.archive.org/oquo-ontoenrich#CpeMetric");
 		observation.setScaleIRI("https://purl.archive.org/oquo-ontoenrich#CpeMetricRawScale");
 		observation.setScaleTypeIRI("https://purl.archive.org/oquo#RawScale");
 		observation.setRankingFunctionIRI("http://purl.org/net/QualityModel#HigherBest");
-		observation.setInstrumentIRI(null);
-		observation.setUnitOfMeasureIRI(null);
 		observation.setValue(owlClassCpeMetricResult.getValue());
 		observation.setTimestamp(Calendar.getInstance());
 

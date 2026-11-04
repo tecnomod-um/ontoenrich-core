@@ -27,13 +27,10 @@ public class LA_Issue_MultipleRDFLabels_RDFWrapper {
 		}
 		observation.setFeatureOfInterestIRI(issue.getOwlClass().getIRI().toString());
 		observation.setFeatureOfInterestTypeIRI(OWL.Class.getURI());
-		observation.setObservablePropertyIRI(null);
 		observation.setMetricUsedIRI("https://purl.archive.org/oquo-ontoenrich#LabelsByClassMetric");
 		observation.setScaleIRI("https://purl.archive.org/oquo-ontoenrich#LabelsByClassMetricRawScale");
 		observation.setScaleTypeIRI("https://purl.archive.org/oquo#RawScale");
 		observation.setRankingFunctionIRI("http://purl.org/net/QualityModel#HigherBest");
-		observation.setInstrumentIRI(null);
-		observation.setUnitOfMeasureIRI(null);
 		observation.setValue(issue.getNumOfLabels());
 		observation.setTimestamp(Calendar.getInstance());
 		

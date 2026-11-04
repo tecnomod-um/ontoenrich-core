@@ -41,13 +41,10 @@ public class OwlClass_Metric_CPE_RDFWrapper {
 		}
 		observation.setFeatureOfInterestIRI(metric.getSourceClass().getIRI().toString());
 		observation.setFeatureOfInterestTypeIRI(OWL.Class.getURI());
-		observation.setObservablePropertyIRI(null);
 		observation.setMetricUsedIRI("https://purl.org/oquo-ontoenrich#CpeMetric");
 		observation.setScaleIRI("https://purl.org/oquo-ontoenrich#CpeMetricRawScale");
 		observation.setScaleTypeIRI("https://purl.org/oquo#RawScale");
 		observation.setRankingFunctionIRI("http://purl.org/net/QualityModel#HigherBest");
-		observation.setInstrumentIRI(null);
-		observation.setUnitOfMeasureIRI(null);
 		observation.setValue(metric.getValue());
 		String result = metric.toString(le, le);
 		observation.setDetails(Arrays.asList(result));
