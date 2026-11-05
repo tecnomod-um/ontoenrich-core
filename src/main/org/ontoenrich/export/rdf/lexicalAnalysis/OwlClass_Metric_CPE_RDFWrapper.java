@@ -9,40 +9,39 @@ import org.apache.jena.vocabulary.OWL;
 import org.ontoenrich.core.LexicalEnvironment;
 import org.ontoenrich.core.metrics.cpe.OWLClassCpeMetric_Result;
 import org.ontoenrich.export.rdf.parameters.OntoEnrichUris;
-import org.semanticweb.owlapi.model.OWLOntology;
 
 import es.um.dis.tecnomod.oquo.dto.ConfigurationInfoDTO;
 import es.um.dis.tecnomod.oquo.dto.ObservationInfoDTO;
 import es.um.dis.tecnomod.oquo.service.InstanceCreator;
 
 public class OwlClass_Metric_CPE_RDFWrapper {
-	
+
 	public static void registerMetricResult ( LA_RDFWrapper laRDF, LexicalEnvironment le, OWLClassCpeMetric_Result metric ) {
-		
+
 		// Register the value of the metric as an observation
 		ObservationInfoDTO observation = new ObservationInfoDTO();
-		
+
 		// Create the configuration of the Modularity
 		ConfigurationInfoDTO modularityConfigurationInfoDto = new ConfigurationInfoDTO();
-		String randomIRIString = OntoEnrichUris.namespaceString + "CpeConfig_" + UUID.randomUUID().toString();
+		String randomIRIString = OntoEnrichUris.OQUO_ONTOENRICH_NS + "CpeConfig_" + UUID.randomUUID().toString();
 		modularityConfigurationInfoDto.setConfigurationIRI(randomIRIString);
 		modularityConfigurationInfoDto.setSerializedConfiguration(metric.getContext());
-		
+
 		// Register the configuration of the LA and the LR
 		List<ConfigurationInfoDTO> configList = Arrays.asList(laRDF.getLaConfigurationInfoDto(), modularityConfigurationInfoDto);
 		observation.setConfigurationDataList(configList);
-		
+
 		// Complete other fields of the observation
 		if ( le.owlApiOntology.getOntologyID().getVersionIRI().isPresent() ) {
-			observation.setSourceDocumentIRI(le.owlApiOntology.getOntologyID().getVersionIRI().get().toString());	
+			observation.setSourceDocumentIRI(le.owlApiOntology.getOntologyID().getVersionIRI().get().toString());
 		}
 		else {
 			observation.setSourceDocumentIRI(le.owlApiOntology.getOntologyID().getOntologyIRI().toString());
 		}
 		observation.setFeatureOfInterestIRI(metric.getSourceClass().getIRI().toString());
 		observation.setFeatureOfInterestTypeIRI(OWL.Class.getURI());
-		observation.setMetricUsedIRI("https://purl.org/oquo-ontoenrich#CpeMetric");
-		observation.setScaleIRI("https://purl.org/oquo-ontoenrich#CpeMetricRawScale");
+		observation.setMetricUsedIRI(OntoEnrichUris.OQUO_ONTOENRICH_NS + "CpeMetric");
+		observation.setScaleIRI(OntoEnrichUris.OQUO_ONTOENRICH_NS + "CpeMetricRawScale");
 		observation.setScaleTypeIRI("https://purl.org/oquo#RawScale");
 		observation.setRankingFunctionIRI("http://purl.org/net/QualityModel#HigherBest");
 		observation.setValue(metric.getValue());
@@ -52,8 +51,8 @@ public class OwlClass_Metric_CPE_RDFWrapper {
 
 		// Register the observation in the model
 		InstanceCreator.createObservation(laRDF.getModel(), observation);
-		
+
 	}
 
-	
+
 }

@@ -27,7 +27,7 @@ public class OWLOntology_CPE_Metric_RDFWrapper {
 		
 		// Create the configuration of the LR
 		cpeConfigurationInfoDto = new ConfigurationInfoDTO();
-		String randomIRIString = OntoEnrichUris.namespaceString + "CpeConfig_" + UUID.randomUUID().toString();
+		String randomIRIString = OntoEnrichUris.OQUO_ONTOENRICH_NS + "CpeConfig_" + UUID.randomUUID().toString();
 		cpeConfigurationInfoDto.setConfigurationIRI(randomIRIString);
 		String lesConfigString = ""; int count = 1;
 		for ( LexicalEnvironment le : les ) {
