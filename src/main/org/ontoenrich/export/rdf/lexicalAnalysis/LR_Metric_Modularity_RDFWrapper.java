@@ -40,6 +40,8 @@ public class LR_Metric_Modularity_RDFWrapper {
 		observation.setValue(metric.getModularDistribution());
 		//observation.setDetails("clase1: 20%, clase2: 40%");
 		observation.setTimestamp(Calendar.getInstance());
+		observation.setAgentIRI(OntoEnrichUris.ONTOENRICH_SOFTWARE_AGENT);
+		observation.setAgentTypeIRI("http://www.w3.org/ns/prov#SoftwareAgent");
 
 		// Register the observation in the model
 		InstanceCreator.createObservation(laRDF.getModel(), observation);

@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>org.ontoenrich</groupId>
 	<artifactId>ontoenrich-core</artifactId>
-	<version>2.0.7</version>
+	<version>2.0.8</version>
 	<name>ontoenrich-core</name>
 	<description>Library to perform Lexical Analysis of Ontologies.</description>
 	<properties>
@@ -190,7 +190,7 @@
 		<dependency>
 			<groupId>es.um.dis.tecnomod</groupId>
 			<artifactId>oquo-instance-creator</artifactId>
-			<version>0.0.6</version>
+			<version>0.0.7</version>
 		</dependency>
 	</dependencies>
 

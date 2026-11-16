@@ -27,13 +27,15 @@ public class OWLClass_CPE_Metric_RDFWrapper {
 		// Complete other fields of the observation
 		observation.setSourceDocumentIRI(owlOntologyCpeMetricWrapper.getSourceOntology().getOntologyID().getOntologyIRI().get().toURI().toString());
 		observation.setFeatureOfInterestIRI(owlClassCpeMetricResult.getSourceClass().getIRI().toURI().toString());
-		observation.setFeatureOfInterestTypeIRI("owlclass");
+		observation.setFeatureOfInterestTypeIRI("http://www.w3.org/2002/07/owl#Class");
 		observation.setMetricUsedIRI(OntoEnrichUris.OQUO_ONTOENRICH_NS + "CpeMetric");
 		observation.setScaleIRI(OntoEnrichUris.OQUO_ONTOENRICH_NS + "CpeMetricRawScale");
 		observation.setScaleTypeIRI("https://purl.org/oquo#RawScale");
 		observation.setRankingFunctionIRI("http://purl.org/net/QualityModel#HigherBest");
 		observation.setValue(owlClassCpeMetricResult.getValue());
 		observation.setTimestamp(Calendar.getInstance());
+		observation.setAgentIRI(OntoEnrichUris.ONTOENRICH_SOFTWARE_AGENT);
+		observation.setAgentTypeIRI("http://www.w3.org/ns/prov#SoftwareAgent");
 
 		// Register the observation in the model
 		InstanceCreator.createObservation(owlOntologyCpeMetricWrapper.getModel(), observation);

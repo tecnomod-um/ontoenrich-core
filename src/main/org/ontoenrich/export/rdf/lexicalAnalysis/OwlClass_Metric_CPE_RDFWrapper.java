@@ -44,6 +44,8 @@ public class OwlClass_Metric_CPE_RDFWrapper {
 		observation.setScaleIRI(OntoEnrichUris.OQUO_ONTOENRICH_NS + "CpeMetricRawScale");
 		observation.setScaleTypeIRI("https://purl.org/oquo#RawScale");
 		observation.setRankingFunctionIRI("http://purl.org/net/QualityModel#HigherBest");
+		observation.setAgentIRI(OntoEnrichUris.ONTOENRICH_SOFTWARE_AGENT);
+		observation.setAgentTypeIRI("http://www.w3.org/ns/prov#SoftwareAgent");
 		observation.setValue(metric.getValue());
 		String result = metric.toString(le, le);
 		observation.setDetails(Arrays.asList(result));

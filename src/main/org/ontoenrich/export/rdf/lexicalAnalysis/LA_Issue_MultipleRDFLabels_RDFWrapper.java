@@ -34,11 +34,14 @@ public class LA_Issue_MultipleRDFLabels_RDFWrapper {
 		observation.setRankingFunctionIRI("http://purl.org/net/QualityModel#HigherBest");
 		observation.setValue(issue.getNumOfLabels());
 		observation.setTimestamp(Calendar.getInstance());
+		observation.setAgentIRI(OntoEnrichUris.ONTOENRICH_SOFTWARE_AGENT);
+		observation.setAgentTypeIRI("http://www.w3.org/ns/prov#SoftwareAgent");
 
 		// Generate an issue
 		IssueInfoDTO issueInfoDTO = new IssueInfoDTO();
 		issueInfoDTO.setIssueType(OntoEnrichUris.OQUO_ONTOENRICH_NS + "MultipleLabelsIssue");
 		issueInfoDTO.setMessage(issue.getMessage());
+		issueInfoDTO.setHostAsset(issue.getOwlClass().getIRI().toString());
 		observation.setIssues(Arrays.asList(issueInfoDTO));
 
 		// Register the observation in the model

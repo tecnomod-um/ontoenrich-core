@@ -39,6 +39,8 @@ public class LR_Metric_Locality_RDFWrapper {
 		observation.setRankingFunctionIRI("http://purl.org/net/QualityModel#HigherBest");
 		observation.setValue(metric.getValue());
 		observation.setTimestamp(Calendar.getInstance());
+		observation.setAgentIRI(OntoEnrichUris.ONTOENRICH_SOFTWARE_AGENT);
+		observation.setAgentTypeIRI("http://www.w3.org/ns/prov#SoftwareAgent");
 
 		// Register the observation in the model
 		InstanceCreator.createObservation(laRDF.getModel(), observation);
